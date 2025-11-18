@@ -1,0 +1,598 @@
+/* Reset sencillo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo general morado */
+body {
+    min-height: 100vh;
+    background-color: #9D4EDD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Contenedor principal */
+.page {
+    width: 100%;
+    padding: 1.5rem;
+}
+
+/* Portada centrada */
+.portada {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* Rectángulo del título con esquinas biseladas/redondeadas */
+.titulo-box {
+    display: inline-block;
+    background-color: #ffffff;
+    padding: 0.8rem 1.4rem;
+    border-radius: 18px;
+    margin-bottom: 1.4rem;
+}
+
+.titulo-box h1 {
+    font-size: 1.9rem;
+    font-weight: 700; /* negrita */
+    color: #9D4EDD;   /* letras moradas */
+}
+
+/* Texto blanco debajo del título */
+.portada-texto {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #ffffff;
+}
+
+/* Botón blanco con letras moradas */
+.portada-boton {
+    border: none;
+    background-color: #ffffff;
+    color: #9D4EDD;
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+/* Efecto al pasar el mouse */
+.portada-boton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    opacity: 0.96;
+}
+
+.portada-boton:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ====== CARTA ====== */
+
+/* Fondo oscuro para la carta (overlay) */
+.carta-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 10;
+}
+
+/* Cuando se activa, se ve y recibe clics */
+.carta-overlay.activa {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Contenedor de la carta */
+.carta {
+    background: #ffffff;
+    color: #333;
+    max-width: 520px;
+    width: 100%;
+    padding: 1.8rem 1.6rem;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    transform: translateY(10px) scale(0.97);
+    animation: carta-entrar 0.3s ease forwards;
+
+    /* 👇 NUEVO: que no pase de la pantalla y tenga scroll interno */
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+
+/* Animación de entrada suave */
+@keyframes carta-entrar {
+    to {
+        transform: translateY(0) scale(1);
+    }
+}
+
+.carta h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.carta p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+}
+
+/* Botón de cerrar (X) */
+.carta-cerrar {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    border: none;
+    background: transparent;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.carta-cerrar:hover {
+    color: #555;
+}
+
+.carta-footer {
+    margin-top: 1.2rem;
+    text-align: center;
+}
+
+.carta-continuar {
+    border: none;
+    background-color: #C77DFF;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.carta-regresar {
+    border: none;
+    background-color: #ffffff;
+    color: #C77DFF;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.carta-regresar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
+    opacity: 0.96;
+}
+
+.carta-regresar:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+}
+
+.carta-continuar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    opacity: 0.96;
+}
+
+.carta-continuar:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.carta-footer button {
+    margin: 0 0.35rem;
+}
+
+/* La carta ya tenía position: relative; si no, lo añadimos */
+.carta {
+    position: relative;
+}
+
+/* ❤️ Animación del corazón */
+.heart-animation {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.heart-animation.activa {
+    animation: heart-pop 1.1s ease-out forwards;
+}
+
+@keyframes heart-pop {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    30% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+    60% {
+        transform: scale(1.0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* 📸 Sección de foto (oculta al inicio) */
+.photo-section {
+    margin-top: 1.4rem;
+    display: none;
+    text-align: center;
+}
+
+.photo-section.visible {
+    display: block;
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.photo-section img {
+    max-width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.photo-caption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.photo-caption {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* 🌠 Cuadrícula 3x2 de la tercera carta */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.photo-grid img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+/* Por si la carta se vuelve muy alta: scroll interno */
+.carta {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.carta-video-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 1.2rem;
+}
+
+/* Caja del video (izquierda) */
+.carta-video-box {
+    flex: 0 0 45%;
+}
+
+.carta-video-box video {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* Texto (derecha) */
+.carta-video-text {
+    flex: 1;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* Para pantallas pequeñas: que se apile uno abajo del otro */
+@media (max-width: 900px) {
+    .carta-video-layout {
+        flex-direction: column;
+    }
+
+    .carta-video-box {
+        flex: 1 1 auto;
+    }
+}
+
+/* Layout de video + texto en la carta 4 */
+.carta-video-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 1.2rem;
+}
+
+/* Caja del video (izquierda) */
+.carta-video-box {
+    flex: 0 0 40%;   /* 40% de ancho aprox para el video */
+}
+
+.carta-video-box video {
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* Texto (derecha) */
+.carta-video-text {
+    flex: 1;
+    text-align: left;   /* asegura que se alinee a la izquierda */
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* Botones del footer centrados */
+.carta-footer {
+    margin-top: 1.8rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* En pantallas pequeñas, que se apilen uno bajo el otro */
+@media (max-width: 900px) {
+    .carta-video-layout {
+        flex-direction: column;
+    }
+
+    .carta-video-box {
+        flex: 1 1 auto;
+    }
+}
+
+/* 📸 Galería de 6 fotos (3 arriba, 3 abajo) */
+.galeria {
+    margin-top: 1.5rem;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 3 columnas fijas */
+    gap: 1rem;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 180px;          /* altura pensada para capturas de teléfono */
+    object-fit: cover;      /* recorta suavemente si la captura es muy alta */
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* En pantallas pequeñas, que no se vea tan apretado */
+@media (max-width: 900px) {
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 2 por fila en tablet/móvil grande */
+    }
+}
+
+@media (max-width: 600px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;  /* 1 por fila en móvil muy pequeño */
+    }
+
+    .galeria-item img {
+        height: 220px;   /* un poco más altas en móvil */
+    }
+}
+
+/* ===== VISOR DE IMÁGENES (LIGHTBOX) ===== */
+
+.img-lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 9999; /* por encima de las cartas */
+}
+
+.img-lightbox-overlay.activa {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.img-lightbox-contenedor {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-lightbox-contenedor img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    object-fit: contain; /* aquí sí queremos ver la captura completa */
+    background: #000;
+}
+
+/* Botón de cerrar del visor */
+.img-lightbox-cerrar {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: #ffffff;
+    border: none;
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.carta-foto-grande img,
+.carta-foto-final img {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+.carta-texto-centro {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.carta-bloque-mixto {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.carta-bloque-texto {
+  flex: 1;
+  text-align: left;
+}
+
+.carta-bloque-foto {
+  flex: 1;
+}
+
+.carta-bloque-foto img {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+.carta-titulo-final {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.carta-subtitulo-final {
+  text-align: left;
+  font-size: 1.1rem;
+  margin-left: 0.2rem;
+  opacity: 0.9;
+}
+
+/* ======== CARTA 10 - Ajustes de tamaños ======== */
+
+/* Foto horizontal principal */
+.carta-foto-grande img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+/* Bloque de texto a la izquierda y foto a la derecha */
+.carta-bloque-mixto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+/* Texto alineado a la izquierda */
+.carta-texto-izquierda {
+  flex: 1.5;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Imagen lateral (más pequeña) */
+.carta-foto-derecha {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.carta-foto-derecha img {
+  width: 230px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen final pequeña al fondo */
+.carta-foto-final {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.carta-foto-final img {
+  width: 280px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0.95;
+}
+
+/* Párrafo centrado debajo de la primera foto */
+.carta-texto-centrado {
+  text-align: center;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 25px;
+  line-height: 1.7;
+}

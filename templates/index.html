@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="portada">
+    <div class="titulo-box">
+        <h1> ❤️4 MESES A TU LADO❤️ </h1>
+    </div>
+
+    <p class="portada-texto">
+        4 meses pueden que no sean mucho, o pueden que lo sean todo… lo que sí sé es que durante este tiempo siento que mi alma se regocija
+        en ti ✨. Siento un gozo inmenso cuando estoy contigo, una paz que no encontraba en ningún otro lado; siento que te amo cada día más,
+        que mi cariño por ti crece con cada risa, cada abrazo y cada momento a tu lado 💖. Y estoy seguro de algo: nadie podrá jamás alejarme
+        de ti, porque mi corazón ya te eligió, y se queda contigo ❤️🥺.
+    </p>
+
+    <button class="portada-boton" id="btn-carta">
+        💕ABRIR💕
+    </button>
+</section>
+
+<!-- PRIMERA CARTA (inicialmente oculta) -->
+<div class="carta-overlay" id="carta-overlay">
+    <div class="carta">
+        <button class="carta-cerrar" id="carta-cerrar">×</button>
+
+        <h2>12 de Julio de 2025</h2>
+
+        <p>
+            Algo extraño está sucediendo en mi mente y en mi corazón 🧠💓. La veo y me muero de ganas de decirle cuánto me gusta,
+            de confesarle que desde hace tiempo me siento irremediablemente atraído por ella ✨. Estoy cansado de huir, de poner 
+            distancia donde mi corazón solo quiere acercarse, abrazarla y quedarse ahí 🤍. Empiezo a sentir miedo, sí, miedo de 
+            perder la oportunidad de decirle lo que siento, miedo de que un día sea demasiado tarde… y me duela no haber tenido 
+            el valor de abrir mi corazón y decirle: ¡eres tú, siempre has sido tú! ❤️🥺.
+
+        </p>
+
+        </p>
+
+        <div class="carta-footer">
+            <button class="carta-continuar" id="btn-continuar">
+                Continuar ❤️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SEGUNDA CARTA (inicialmente oculta) -->
+<div class="carta-overlay" id="carta-overlay-2">
+    <div class="carta">
+        <button class="carta-cerrar" id="carta-cerrar-2">×</button>
+
+        <h2>NO VOY A PERDER ESTA OPORTUNIDAD❤️</h2>
+
+        <p>
+            Si no es hoy, no será nunca. Siento que el destino está de mi lado, y que la feria es la excusa perfecta para acercarme a ella 🎡✨. 
+            Entre luces, ruido y risas ajenas, quiero provocar un momento a su lado, inventar cualquier pretexto para caminar junto a ella, 
+            escuchar su voz, ver de cerca esa mirada que tanto me gusta. Quizá, solo quizá, esa noche pueda ser el inicio de algo más: 
+            de una historia de un “nosotros”, de un cariño que no se quede solo en mi pecho 💕. Y si no es así, si el universo decide otra cosa, 
+            al menos sabré qué se siente estar a su lado, aunque sea por un rato, mientras mi corazón en silencio susurra que, 
+            de todas las personas en el mundo, la seguiría eligiendo a ella ❤️.
+        </p>
+
+        <!-- ❤️ Animación del corazón (inicialmente invisible) -->
+        <div class="heart-animation" id="heart-animation">
+            ❤️
+        </div>
+
+        <!-- 📸 Sección de foto (se mostrará después de la animación) -->
+        <div class="photo-section" id="photo-section">
+            <!-- Cambia la ruta de la imagen por la tuya -->
+            <img src="{{ url_for('static', filename='img/angie y cris feria.jpg') }}" alt="Nosotros en la feria">
+            <p class="photo-caption">
+                Cuando veo esta foto recuerdo lo mucho que te costó aceptar subirte 😅🎡, y ya estando ahí arriba, 
+                no podía perder la oportunidad de guardar un recuerdo contigo 📸✨. Debo aceptar que abrazarte fue una decisión difícil, 
+                mis nervios estaban AL MÁXIMO 😳💥, el corazón me latía rapidísimo ❤️‍🔥 y las manos me temblaban 🙈… 
+                pero en el momento en que te rodeé con mis brazos, todo el miedo se convirtió en paz 🤍, en tranquilidad, en felicidad pura, 
+                y entendí que no había mejor lugar para estar que ahí, pegado a ti, sintiéndote cerquita de mí 🥹💕.
+
+            </p>
+        </div>
+
+        <div class="carta-footer">
+            <!-- 🔙 Regresar a la carta 1 -->
+            <button class="carta-regresar" id="btn-regresar-2">
+                Regresar
+            </button>
+
+            <!-- ➡️ Mostrar corazón y luego la foto -->
+            <button class="carta-continuar" id="btn-continuar-2">
+                Continuar ❤️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- TERCERA CARTA (inicialmente oculta) -->
+<div class="carta-overlay" id="carta-overlay-3">
+    <div class="carta">
+        <button class="carta-cerrar" id="carta-cerrar-3">×</button>
+
+        <h2>Fue un día hermoso✨💕</h2>
+
+        <p>
+            Siempre recordaré el 12 de julio de 2025 como un día clave, uno de esos días que parecen marcar
+            un antes y un después en nuestra historia 💖. Recuerdo cuando nos despedimos en la parada del
+            autobús, mi corazón palpitaba tan fuerte que sentía que todos podían escucharlo 💓📻. Caminé de
+            regreso a casa con una sonrisa que no me cabía en la cara, iba súper feliz✨. Lo había logrado…
+            abracé a la seño Angie! lleno de emoción y solo pensaba: no puedo creerlo, de verdad está pasando…
+            contigo 🥺🤍💕.
+        </p>
+
+        <div class="carta-footer">
+            <button class="carta-regresar" id="btn-regresar-3">
+                Regresar
+            </button>
+
+            <!-- NUEVO botón continuar -->
+            <button class="carta-continuar" id="btn-continuar-3">
+                Continuar ❤️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CUARTA CARTA (video + texto) -->
+<div class="carta-overlay" id="carta-overlay-4">
+    <div class="carta">
+        <button class="carta-cerrar" id="carta-cerrar-4">×</button>
+
+        <h2>No lo puedo creer 😱</h2>
+
+        <!-- 📽️ Video izquierda / Texto derecha -->
+        <div class="carta-video-layout">
+            <!-- VIDEO A LA IZQUIERDA -->
+            <div class="carta-video-box">
+                <video controls>
+                    <source src="{{ url_for('static', filename='video/Historia 1.mp4') }}" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                </video>
+            </div>
+
+            <!-- TEXTO A LA DERECHA -->
+            <div class="carta-video-text">
+                <p>
+                   Esto debe tratarse de un sueño, no puede ser real… la seño me subió a sus historias, y no con cualquier canción, 
+                   sino con una que lo dice todo 🎶🥹. No puedo creerlo, vuelvo a ver la historia una y otra vez, como si quisiera 
+                   asegurarme de que no lo imaginé, de que realmente soy yo quien aparece ahí, en su pantalla, en su mundo ✨. 
+                   Y entonces me pregunto, con el corazón temblando un poquito: ¿será acaso que ella también siente lo mismo que yo? 
+                   💭❤️‍🔥💫
+
+                </p>
+            </div>
+        </div>
+
+        <!-- 🟣 Botones debajo del video+texto -->
+        <div class="carta-footer">
+            <button class="carta-regresar" id="btn-regresar-4">
+                Regresar
+            </button>
+
+            <button class="carta-continuar" id="btn-continuar-4">
+                Continuar ❤️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- QUINTA CARTA (galería de 6 fotos) -->
+<div class="carta-overlay" id="carta-overlay-5">
+  <div class="carta">
+    <button class="carta-cerrar" id="carta-cerrar-5">✕</button>
+
+    <h2>Recuerdos de ese Día</h2>
+
+    <p>
+      Después de publicar las fotos, todo se alborotó, especialmente nuestros
+      estudiantes 😂🥹❤️. No lo podían creer: ¿en serio la seño Angie y el profe Cris
+      están enamorados? 💘 Se preguntaban desde cuándo, cómo pasó, si eran novios
+      o no, y yo… no lo podía creer.
+    </p>
+
+    <!-- 🌟 Galería 3 arriba + 3 abajo -->
+    <div class="galeria">
+      <div class="galeria-grid">
+        <!-- Aquí van tus 6 imágenes tal como las tenías -->
+        <div class="galeria-item">
+          <img src="{{ url_for('static', filename='img/CAPTURA 1.jpg') }}" alt="Recuerdo 1">
+        </div>
+        <div class="galeria-item">
+          <img src="{{ url_for('static', filename='img/CAPTURA 2.jpg') }}" alt="Recuerdo 2">
+        </div>
+        <div class="galeria-item">
+          <img src="{{ url_for('static', filename='img/CAPTURA 3.jpg') }}" alt="Recuerdo 3">
+        </div>
+
+        <div class="galeria-item">
+          <img src="{{ url_for('static', filename='img/CAPTURA 4.jpg') }}" alt="Recuerdo 4">
+        </div>
+        <div class="galeria-item">
+          <img src="{{ url_for('static', filename='img/CAPTURA 5.jpg') }}" alt="Recuerdo 5">
+        </div>
+        <div class="galeria-item">
+          <img src="{{ url_for('static', filename='img/CAPTURA 6.jpg') }}" alt="Recuerdo 6">
+        </div>
+      </div>
+    </div>
+
+    <div class="carta-footer">
+      <button class="carta-regresar" id="btn-regresar-5">
+        Regresar
+      </button>
+
+      <button class="carta-continuar" id="btn-continuar-5">
+        Continuar ❤️
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- VISOR DE IMAGEN (lightbox) -->
+<div class="img-lightbox-overlay" id="img-lightbox">
+  <div class="img-lightbox-contenedor">
+    <button class="img-lightbox-cerrar" id="img-lightbox-cerrar">✕</button>
+    <img id="img-lightbox-img" src="" alt="Imagen ampliada">
+  </div>
+</div>
+
+<!-- SEXTA CARTA (doble continuar: texto + luego foto) -->
+<div class="carta-overlay" id="carta-overlay-6">
+  <div class="carta">
+    <button class="carta-cerrar" id="carta-cerrar-6">✕</button>
+
+    <h2>18 de Julio de 2025 ✨💜</h2>
+
+    <p>
+    Han pasado días, y entre el 13 y el 17 de julio han ocurrido cosas importantes, 
+    pequeñas piezas de una historia que se va armando entre tú y yo ✨. Hoy, 18 de Julio, 
+    tendré una cita con la seño Angie… solo de pensarlo siento que esto puede terminar 
+    tan bien, que algo dentro de mí se llena de esperanza 🥹💞. Estoy feliz, nervioso, 
+    emocionado; mi corazón late tan fuerte que parece que se va a salir de mi pecho 🫀. 
+    ¡Tendremos una cita! Una cita contigo… y eso, para mí, ya es un sueño hecho realidad ✨💑💕.
+
+    </p>
+
+    <!-- 🖼️ Sección de foto (se muestra en el PRIMER click en Continuar) -->
+    <div class="photo-section" id="photo-section-6">
+      <img
+        src="{{ url_for('static', filename='img/18 DE JULIO CONCIERTO.jpg') }}"
+        alt="Un momento especial"
+      >
+      <p class="photo-caption">
+        Esta foto no es cualquier foto, es un recuerdo hermoso de ese día, de ese día en el que estuvimos 
+        juntos todo el tiempo, como si el mundo se hubiera hecho pequeño solo para nosotros 📸✨. 
+        Nunca voy a olvidar cómo, en el concierto de Malacates, no dejaba de abrazarte, como si mis brazos 
+        quisieran convencer al universo de que ese momento no se terminara nunca 🎶💞. Tampoco voy a olvidar 
+        esa sensación tan bonita al verte cantar, al escucharte dedicarme esa canción tan especial <strong>❤️🥹DEJAME LLEGAR🥹❤️</strong> 
+        fue como si, entre música, luces y ruido, solo existiéramos tú, yo y lo que estaba naciendo entre nuestros corazones 🥹🤍🎤💕.
+      </p>
+    </div>
+
+    <div class="carta-footer">
+      <button class="carta-regresar" id="btn-regresar-6">
+        Regresar
+      </button>
+
+      <button class="carta-continuar" id="btn-continuar-6">
+        Continuar ❤️
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SÉPTIMA CARTA (video vertical + texto) -->
+<div class="carta-overlay" id="carta-overlay-7">
+  <div class="carta">
+    <button class="carta-cerrar" id="carta-cerrar-7">✖</button>
+
+    <h2>No olvidaré ese día 🥺💖</h2>
+
+    <div class="carta-video-layout">
+      <!-- VIDEO A LA IZQUIERDA -->
+      <div class="carta-video-box carta-video-vertical">
+        <video controls>
+          <source src="{{ url_for('static', filename='video/HISTORIA 2.mp4') }}"
+                  type="video/mp4" />
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+
+      <!-- TEXTO A LA DERECHA -->
+      <div class="carta-video-text">
+        <p>
+          Fue un día hermoso, sentí como si caminara en las nubes, tú y yo,
+          tomados de la mano, abrazados y dándonos amor… ese recuerdo vive
+          muy fuerte en mi corazón 🥺💕.
+          <br><br>
+          Gracias por amarme de esta manera tan bonita. Pase lo que pase,
+          sin importar la adversidad, la oposición o el miedo, quiero que sepas
+          que siempre estaré contigo, de tu lado, apoyándote y amándote 💖✨.
+        </p>
+      </div>
+    </div>
+
+    <div class="carta-footer">
+      <button class="carta-regresar" id="btn-regresar-7">
+        Regresar
+      </button>
+
+      <button class="carta-continuar" id="btn-continuar-7">
+        Continuar 💖
+      </button>
+    </div>
+  </div>
+</div>
+
+    <!-- OCTAVA CARTA (segunda galería de 6 fotos) -->
+    <div class="carta-overlay" id="carta-overlay-8">
+        <div class="carta">
+            <button class="carta-cerrar" id="carta-cerrar-8">X</button>
+
+            <h2>Recuerdos que nunca olvidaré 💜</h2>
+
+            <p>
+                Después de todo lo que vivimos, quedaron estos recuerdos guardados
+                en fotos y capturas… pero lo más importante es todo lo que
+                siento cada vez que los veo: emoción, cariño y un enorme
+                agradecimiento por tenerte en mi vida 💕.
+            </p>
+
+            <div class="galeria">
+                <div class="galeria-grid">
+                    <!-- FILA 1 -->
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/CONCIERTO 1.jpg') }}" alt="Recuerdo 1">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/CONCIERTO 2.jpg') }}" alt="Recuerdo 2">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/CONCIERTO 3.jpg') }}" alt="Recuerdo 3">
+                    </div>
+
+                    <!-- FILA 2 -->
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/CONCIERTO 4.jpg') }}" alt="Recuerdo 4">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/CONCIERTO 5.jpg') }}" alt="Recuerdo 5">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/CONCIERTO 6.jpg') }}" alt="Recuerdo 6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carta-footer">
+                <button class="carta-regresar" id="btn-regresar-8">
+                    Regresar
+                </button>
+
+                <button class="carta-continuar" id="btn-continuar-8">
+                    Continuar 💖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOVENA CARTA (galería 3x3 de 9 fotos) -->
+    <div class="carta-overlay" id="carta-overlay-9">
+        <div class="carta">
+            <!-- Si luego quieres X aquí, se puede agregar otro botón -->
+
+            <h2>Algunos Recuerdos✨</h2>
+
+            <p>
+                Durante este tiempo hemos vivido diferentes cosas💞 hemos tenido momentos muy buenos y otros no tan buenos❤️‍🩹
+                hemos tenido momentos de dudas y de adversidad, hemos enfrentado oposición❤️‍🩹 pero yo, sin importar lo que pase... 
+                estaré contigo, dispuesto a aprender y mejorar, se que cometeré errores, me equivocaré, y si, va a pasar porque no todo 
+                el tiempo habrán cosas, pero se que si nos amamos y nos comunicamos podremos enfrentar lo que sea 🥹❤️‍🩹❤️
+            </p>
+
+            <div class="galeria">
+                <div class="galeria-grid galeria-grid-3x3">
+                    <!-- FILA 1 -->
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 1.jpg') }}" alt="Recuerdo 1">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 2.jpg') }}" alt="Recuerdo 2">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 3.jpg') }}" alt="Recuerdo 3">
+                    </div>
+
+                    <!-- FILA 2 -->
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 4.jpg') }}" alt="Recuerdo 4">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 5.jpg') }}" alt="Recuerdo 5">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 6.jpg') }}" alt="Recuerdo 6">
+                    </div>
+
+                    <!-- FILA 3 -->
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 7.jpg') }}" alt="Recuerdo 7">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 8.jpg') }}" alt="Recuerdo 8">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="{{ url_for('static', filename='img/REC 9.jpg') }}" alt="Recuerdo 9">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carta-footer">
+                <button class="carta-regresar" id="btn-regresar-9">
+                    Regresar
+                </button>
+                <button class="carta-continuar" id="btn-continuar-9">
+                    Continuar 💖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DÉCIMA CARTA (foto grande + texto + bloque mixto + foto final) -->
+    <div class="carta-overlay" id="carta-overlay-10">
+        <div class="carta">
+            <!-- Igual, si luego quieres X aquí se puede añadir -->
+
+            <h2>Gracias por estos 4 meses💗</h2>
+
+            <!-- FOTO HORIZONTAL GRANDE -->
+            <div class="carta-foto-grande">
+                <img src="{{ url_for('static', filename='img/IMAGEN FINAL.jpg') }}" alt="Nosotros en un momento especial">
+            </div>
+
+            <!-- TEXTO DEBAJO DE LA FOTO -->
+            <p class="carta-texto-centrado">
+             Esta fotografía no es solo una foto, es un pedacito de todo lo que anhelo vivir contigo 🥹✨. 
+             Anhelo con el alma que algún día podamos tomarnos una selfie así, tú y yo pegaditos, sonriendo 
+             a la cámara mientras sostenemos en brazos a nuestro hijo o hija 🤍👨‍👩‍👧‍👦📸. Me llena de ilusión 
+             imaginar ese futuro: una familia hermosa, noches de risas, días de abrazos, pequeños pasos 
+             corriendo por la casa, y tú a mi lado, siendo mi hogar, mi paz y mi sueño cumplido 💕🏡🌙. 
+             Pensar en eso contigo hace que mi corazón se adelanta en el tiempo y susurre: algún día, amor… 
+             algún día será realidad ❤️✨🫶.
+            </p>
+
+            <!-- TEXTO IZQUIERDA + FOTO DERECHA -->
+            <div class="carta-bloque-mixto">
+                <div class="carta-texto-izquierda">
+                    <p>
+                        No importa la adversidad, la oposición ni lo difícil que se ponga el camino 🌧️💔; 
+                        no quiero perderte, me rehúso a vivir sin ti. Me rehúso a imaginar un futuro en el que no estés, 
+                        a pensar en días donde tu risa no sea parte de mi vida 🥺💭. Voy a hacer mi mejor esfuerzo para 
+                        que esto funcione, para cuidarte, cuidarnos y proteger lo que estamos construyendo juntos 🤍✨. 
+                        Me rehúso a soltarte, me rehúso a perderte, porque te quiero a mi lado siempre, en lo bueno, 
+                        en lo malo, en lo sencillo y en lo complicado… sin importar lo que el mundo opine, porque mi mundo, 
+                        al final, siempre vas a ser tú ❤️🌎🫶.
+
+                    </p>
+                </div>
+
+                <div class="carta-foto-derecha">
+                    <img src="{{ url_for('static', filename='img/EDITADA.jpg') }}" alt="Otro recuerdo bonito">
+                </div>
+            </div>
+
+            <!-- FOTO FINAL AL FONDO -->
+            <div class="carta-foto-final">
+                <img src="{{ url_for('static', filename='img/FINAL.jpg') }}" alt="Un recuerdo al final del camino">
+            </div>
+
+            <div class="carta-footer">
+                <button class="carta-regresar" id="btn-regresar-10">
+                    Regresar
+                </button>
+                <button class="carta-continuar" id="btn-continuar-10">
+                    Continuar 💖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARTA 11 (carta final) -->
+    <div class="carta-overlay" id="carta-overlay-11">
+        <div class="carta carta-final">
+            <button class="carta-cerrar" id="carta-cerrar-11">X</button>
+
+            <h2 class="carta-titulo-final">
+                💕CON MUCHO AMOR💕
+            </h2>
+
+            <p class="carta-subtitulo-final">
+                De Cris, para Angie.💕
+                Gracias por esto hermosos 4 meses a tu lado.❤️🥹
+
+            </p>
+
+            <div class="carta-footer">
+                <button class="carta-regresar" id="btn-regresar-11">
+                    Regresar
+                </button>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
